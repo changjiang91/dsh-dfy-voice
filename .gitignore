@@ -1,0 +1,5 @@
+node_modules/
+*.log
+.dfy-voice-local/
+.npmrc
+.npmrc-publish
