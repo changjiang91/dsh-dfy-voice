@@ -15,9 +15,9 @@
 
 ## 安装
 
-1. 把整个目录放到 `C:/Users/<user>/.dsh/local-packages/dsh-dfy-voice`
+1. 把整个目录放到任意位置，例如 `<你的主目录>/.dsh/local-packages/dsh-dfy-voice`
 2. 在 profile 的 `package.json` 里：
-   - `dependencies` 加 `"dsh-dfy-voice": "file:C:/Users/<user>/.dsh/local-packages/dsh-dfy-voice"`
+   - `dependencies` 加 `"dsh-dfy-voice": "file:<你的主目录>/.dsh/local-packages/dsh-dfy-voice"`
    - `dsh.profile.bundles` 加 `"dsh-dfy-voice"`
 3. `node_modules/dsh-dfy-voice` 建一个指向该目录的 junction（或跑 `npm install`）
 4. 重启 DS
@@ -25,10 +25,10 @@
 ## 配置（cordis.patch.yml 已给默认值）
 
 - `serviceUrl`：引擎地址，默认 `http://127.0.0.1:7801`
-- `rootDir`：YuVoice Studio 解压目录，默认 `C:/Users/<user>/.dsh/models/yuvoice/YuVoice-Studio-1.3.0-win64`
+- `rootDir`：YuVoice Studio 解压目录，默认 `<你的主目录>/.dsh/models/yuvoice/YuVoice-Studio-1.3.0-win64`
 - `autoStart` / `startupTimeoutMs`：引擎没跑时自动拉起，默认 150 秒超时（CPU 首次加载约 1 分钟）
 - `model`：默认 `yu01`
-- `outDir`：输出目录，默认 `C:/Users/<user>/.dsh/dfy-voice`
+- `outDir`：输出目录，默认 `<你的主目录>/.dsh/dfy-voice`
 - `send.snowlumaConfig`：OneBot HTTP 配置路径；`send.defaultUserId` 默认主人号
 
 ## 性能与限制（实测）
@@ -46,8 +46,8 @@ Invoke-RestMethod http://127.0.0.1:7801/api/v1/health
 # 看模型
 Invoke-RestMethod http://127.0.0.1:7801/api/v1/models
 # 手动起引擎
-cd C:\Users\<user>\.dsh\models\yuvoice\YuVoice-Studio-1.3.0-win64
+cd <你的主目录>\.dsh\models\yuvoice\YuVoice-Studio-1.3.0-win64
 .\rvc\runtime\python.exe run.py --no-browser --port 7801
 ```
 
-日志：`C:/Users/<user>/.dsh/dfy-voice/dfy-voice.log`、`engine.out.log`、`engine.err.log`。
+日志：`<你的主目录>/.dsh/dfy-voice/dfy-voice.log`、`engine.out.log`、`engine.err.log`。
