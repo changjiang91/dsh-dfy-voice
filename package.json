@@ -1,6 +1,6 @@
 {
   "name": "dsh-dfy-voice",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "大肥鱼（yu01）RVC 变声外壳：把任意人声转成 yu01 音色，可选直发 QQ 语音。底层调用本机 YuVoice Studio 的本地 HTTP 接口。",
   "type": "module",
   "main": "index.js",
