@@ -27,6 +27,7 @@
 - `serviceUrl`：引擎地址，默认 `http://127.0.0.1:7801`
 - `rootDir`：YuVoice Studio 解压目录，默认 `<你的主目录>/.dsh/models/yuvoice/YuVoice-Studio-1.3.0-win64`
 - `autoStart` / `startupTimeoutMs`：引擎没跑时自动拉起，默认 150 秒超时（CPU 首次加载约 1 分钟）
+- `eagerStart` / `eagerDelayMs`：插件加载后先探活，引擎没在跑就顺手拉起来（默认 5 秒后动手），省掉第一次调用的干等；不想要就设 `eagerStart: false`（0.1.2 新增）
 - `model`：默认 `yu01`
 - `outDir`：输出目录，默认 `<你的主目录>/.dsh/dfy-voice`
 - `send.snowlumaConfig`：OneBot HTTP 配置路径；`send.defaultUserId` 默认主人号

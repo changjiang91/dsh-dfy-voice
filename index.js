@@ -27,6 +27,9 @@ const DEFAULTS = {
   model: 'yu01',
   outDir: '',
   autoStart: true,
+  // 插件加载时就把引擎拉起来，别等第一次调用才干等
+  eagerStart: true,
+  eagerDelayMs: 5000,
   startupTimeoutMs: 150000,
   pollMs: 2500,
   maxJobMs: 45 * 60 * 1000,
@@ -151,6 +154,17 @@ export function apply(ctx, rawConfig) {
   const ensureService = async () => {
     if (await healthy()) return
     await startService()
+  }
+
+  // 启用即预热：插件加载后先探活，没在跑就顺手把引擎拉起来，省掉第一次调用的等待
+  if (cfg.eagerStart) {
+    const warm = () => {
+      healthy()
+        .then((ok) => (ok ? log('预热：引擎本来就在跑') : ensureService().then(() => log('预热：引擎已拉起'))))
+        .catch((e) => log(`预热引擎失败：${e?.message || e}`))
+    }
+    const t = setTimeout(warm, Math.max(1000, Number(cfg.eagerDelayMs || 5000)))
+    if (t && typeof t.unref === 'function') t.unref()
   }
 
   const resolveInput = (p) => {
